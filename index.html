@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="km"><head><meta charset="utf-8"><title>SMEs Go Digital – 3D World</title>
+<meta name="claude:search" content="An explorable 3D miniature Cambodian SME town. Visit a Beginner and an Intermediate workshop classroom, open a Khmer practical guidebook, and read a simulated Telegram learning community. Warm isometric low-poly look, like a small diorama city.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2118;--paper:#fffaf0;--acc:#e0702c;--blue:#2a9fd6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;overflow:hidden;background:#cfe8f3;font-family:'Noto Sans Khmer','Khmer OS',system-ui,sans-serif;color:var(--ink)}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+#logo{position:fixed;left:16px;top:calc(12px + env(safe-area-inset-top,0px));background:#fffaf0cc;padding:6px 14px;border-radius:20px;font-weight:700;font-size:14px}
+#hint{position:fixed;left:16px;bottom:14px;font-size:12px;background:#fffaf0cc;padding:5px 12px;border-radius:14px}
+#zoom{position:fixed;right:16px;bottom:14px;display:flex;gap:6px}
+button{font:inherit;cursor:pointer}
+#zoom button{width:38px;height:38px;border-radius:50%;border:0;background:#fffaf0;font-size:20px;box-shadow:0 2px 8px #0003}
+#tip{position:fixed;pointer-events:none;background:#2b2118;color:#fff;font-size:13px;padding:4px 10px;border-radius:12px;display:none;transform:translate(12px,12px)}
+.ov{position:fixed;display:none;z-index:5}
+#room{right:16px;top:60px;bottom:16px;width:min(380px,92vw);background:var(--paper);border-radius:18px;padding:20px;overflow:auto;box-shadow:0 8px 30px #0004}
+#room h2{margin:0 0 4px;font-size:20px}.tag{display:inline-block;padding:2px 12px;border-radius:12px;color:#fff;font-size:12px}
+.les{display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:9px 12px;margin:8px 0;font-size:14px;box-shadow:0 1px 4px #0002}
+.les b{width:26px;height:26px;border-radius:50%;color:#fff;display:grid;place-items:center;flex:none;font-size:13px}
+.act{background:#fff3d6;border-radius:12px;padding:10px 12px;font-size:14px;margin:10px 0}
+.btn{border:0;border-radius:20px;padding:9px 16px;background:var(--acc);color:#fff;font-weight:600;margin:4px 6px 0 0}.btn.g{background:#e8dfd0;color:var(--ink)}
+#book,#tg{inset:0;background:#2b2118d9;place-items:center}
+#bk{width:min(560px,94vw);height:min(86vh,680px);background:var(--paper);border-radius:6px 16px 16px 6px;border-left:14px solid #9b2d20;padding:26px 30px;overflow:auto;box-shadow:0 12px 40px #000a;box-sizing:border-box;font-size:15px;line-height:1.7}
+#bk h2{margin:0 0 8px;font-size:21px}.nav{display:flex;gap:8px;justify-content:center;margin-top:12px;align-items:center;color:#fff}
+.nav button{border:0;border-radius:18px;padding:7px 16px;background:#fffaf0;font-weight:600}
+.cover{height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center;background:linear-gradient(#b8382a,#8a2217);margin:-26px -30px;padding:30px;color:#fff3d6;border-radius:0 12px 12px 0}
+.cover h1{font-size:30px;margin:10px 0}.toc div{padding:8px 10px;border-bottom:1px dashed #cdbf9f;cursor:pointer}.toc div:hover{background:#fff3d6}
+.ph{width:230px;margin:10px auto;background:#fff;border:6px solid #333;border-radius:22px;padding:10px;box-shadow:0 3px 10px #0003}
+.row{padding:8px 10px;margin:6px 0;border-radius:8px;background:#eef0f3;font-size:13px}
+.row.hl{background:#dff0ff;outline:3px solid #e0702c;animation:p 1.2s infinite}@keyframes p{50%{outline-color:#ffb27a}}
+.say{background:#fff3d6;border-radius:10px;padding:8px 12px;margin:8px 0}.chk div{margin:6px 0}
+#tgbox{width:min(520px,96vw);height:min(88vh,720px);background:#e6ebee;border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px #000a}
+#tgh{background:#2a9fd6;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center}
+.av{width:42px;height:42px;border-radius:50%;background:#fff;color:#2a9fd6;display:grid;place-items:center;font-weight:700;flex:none}
+#msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:84%;padding:8px 12px;border-radius:14px;font-size:14px;line-height:1.6;background:#fff;box-shadow:0 1px 2px #0002}
+.m .n{font-size:12px;font-weight:700;color:#2a9fd6}.m.s{align-self:flex-start}.m.o{align-self:flex-start}.m.me{background:#d7f3c8;align-self:flex-end}.m.pin{align-self:center;background:#fff;max-width:92%}
+.vid{background:#223;color:#fff;border-radius:10px;padding:26px 10px;text-align:center;margin:6px 0;cursor:pointer;position:relative}
+.vid i{display:block;height:4px;background:#556;margin-top:12px;border-radius:2px}.vid u{display:block;height:4px;background:#2a9fd6;width:0;border-radius:2px}
+.lk{display:inline-block;background:#e4f3fb;color:#1773a0;padding:4px 10px;border-radius:10px;margin-top:6px;cursor:pointer;font-size:13px}
+#tgf{background:#fff;padding:10px 14px;color:#8a97a0;font-size:13px;display:flex;justify-content:space-between}
+</style></head><body>
+<div id="logo">SMEs Go Digital</div><div id="hint">ទាញ៖ បង្វិល · Scroll៖ ពង្រីក · Shift+ទាញ៖ រុញ</div>
+<div id="zoom"><button id="zi">+</button><button id="zo">−</button><button id="zh" title="Home">⌂</button></div><div id="tip"></div>
+<div id="room" class="ov"></div>
+<div id="book" class="ov"><div><div id="bk"></div><div class="nav"><button id="bp">◀</button><button id="bt">☰ មាតិកា</button><span id="bn"></span><button id="bx2">▶</button><button id="bc">✕ ត្រឡប់</button></div></div></div>
+<div id="tg" class="ov"><div id="tgbox"><div id="tgh"><div class="av">S</div><div style="flex:1"><b>SMEs Go Digital – សហគមន៍សិក្សា</b><div style="font-size:12px">សមាជិក ១២៨ នាក់</div></div><button class="btn g" id="tgr">↻</button><button class="btn g" id="tgc">✕</button></div><div id="msgs"></div><div id="tgf"><span>សរសេរសារ...</span><span>📎 😊</span></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ================= CONTENT (edit Khmer here; ⚠ all Khmer needs review by a native speaker) ================= */
+const CONTENT={
+rooms:{
+ beg:{tag:'កម្រិតដំបូង',col:'#e0702c',title:'សិក្ខាសាលាកម្រិតដំបូង',who:'គ្រូបង្គោលពន្យល់ម្តងមួយជំហាន ហើយអ្នកចូលរួមអនុវត្តលើទូរស័ព្ទផ្ទាល់ខ្លួន។',
+  lessons:['មូលដ្ឋាន Facebook Business Page','ថតរូប និងផ្ទុកឡើងរូបផលិតផល','សរសេរ Caption ងាយៗ','បង្កើត និងផ្សព្វផ្សាយ Post','ទំនាក់ទំនងអតិថិជនតាមអនឡាញ'],
+  act:'សកម្មភាព៖ ថតរូបផលិតផលរបស់មិត្តរួមថ្នាក់ ហើយសរសេរ Caption ១ ប្រយោគ រួចបង្ហាញជូនក្រុម។'},
+ int:{tag:'កម្រិតមធ្យម',col:'#2a82c9',title:'សិក្ខាសាលាកម្រិតមធ្យម',who:'គ្រូបង្គោលបង្ហាញឧទាហរណ៍ទីផ្សារ ហើយអ្នកចូលរួមពិភាក្សាជាក្រុមលើ Laptop និងទូរស័ព្ទ។',
+  lessons:['យុទ្ធសាស្ត្រមាតិកាលើបណ្តាញសង្គម','Boost Post លើ Facebook','ការផ្សាយពាណិជ្ជកម្មតាមគោលដៅ','ការទាក់ទាញអតិថិជន (Engagement)','បង្កើនការលក់តាមអនឡាញ','គ្រប់គ្រងសកម្មភាពអាជីវកម្មឌីជីថល'],
+  act:'សកម្មភាព៖ ជាក្រុម រៀបចំផែនការ Boost Post ១ សប្តាហ៍ រួមមានថវិកា និងក្រុមគោលដៅ។'}},
+bookTitle:'សៀវភៅណែនាំអនុវត្តជាក់ស្តែង',
+chapters:['ជំពូកទី១៖ របៀបបង្កើត Post នៅលើ Facebook Page','ជំពូកទី២៖ របៀបថតរូបផលិតផលឱ្យបានស្អាត','ជំពូកទី៣៖ របៀបសរសេរ Caption ឱ្យទាក់ទាញ','ជំពូកទី៤៖ របៀប Boost Post','ជំពូកទី៥៖ របៀបគ្រប់គ្រង និងឆ្លើយតបអតិថិជន'],
+steps:[
+ {t:'បើកគណនី Facebook ហើយចូលទៅ Business Page',d:'ចុចលើរូប Profile របស់អ្នក រួចជ្រើសរើស Page អាជីវកម្មរបស់អ្នក។',ui:[['Facebook'],['ឈ្មោះ Page អាជីវកម្មរបស់អ្នក',1],['Home · Watch · Marketplace']]},
+ {t:'ជ្រើសរើស "Create Post"',d:'រកប៊ូតុង Create Post នៅផ្នែកខាងលើនៃ Page ហើយចុចលើវា។',ui:[['ឈ្មោះ Page របស់អ្នក'],['Create Post',1],['Photo/Video · Live']]},
+ {t:'ជ្រើសរើសរូបភាពផលិតផល',d:'ចុច Photo/Video រួចជ្រើសរូបដែលអ្នកបានថតទុកក្នុងទូរស័ព្ទ។ ជ្រើសរូបដែលច្បាស់ និងមានពន្លឺល្អ។',ui:[['Create Post'],['Photo/Video',1],['Tag People · Feeling']]},
+ {t:'សរសេរ Caption',d:'ប្រាប់អតិថិជនថាអ្នកលក់អ្វី តម្លៃប៉ុន្មាន និងទាក់ទងបានតាមរបៀបណា។',ui:[['Create Post'],['ក្រែមលាបមុខធម្មជាតិ តម្លៃ ៥$ ទាក់ទង ០១២ ៣៤៥ ៦៧៨',1],['Photo/Video']]},
+ {t:'ពិនិត្យ ហើយចុច Post',d:'អានម្តងទៀតឱ្យច្បាស់ ថាតម្លៃ និងលេខទូរស័ព្ទត្រឹមត្រូវ មុនពេលចុច Post។',ui:[['រូបផលិតផល + Caption'],['Post',1]]}],
+check:['រូបភាពច្បាស់ និងមានពន្លឺល្អ','Caption មានតម្លៃ និងលេខទំនាក់ទំនង','បានពិនិត្យអក្ខរាវិរុទ្ធ','បានចុច Post ជោគជ័យ'],
+practice:'សកម្មភាពអនុវត្ត៖ បង្កើត Post មួយសម្រាប់ផលិតផលរបស់អ្នកក្នុងរយៈពេល ១០ នាទី។',
+todo:'ខ្លឹមសារជំពូកនេះកំពុងរៀបចំ (សម្រាប់ជំពូកដើម្បីបង្ហាញ គំរូ)។',
+tg:[
+ {w:'pin',n:'SMEs Go Digital',t:'📌 សូមស្វាគមន៍មកកាន់សហគមន៍សិក្សា SMEs Go Digital! ទីនេះអ្នកអាចសួរសំណួរ មើលវីដេអូខ្លីៗ និងរៀនជាមួយអ្នកជំនួញដទៃទៀត។ សួរបានគ្រប់ពេល កុំខ្លាចសួរខុស។'},
+ {w:'s',n:'ក្រុមគាំទ្រ',t:'🎬 វីដេអូថ្មី៖ របៀប Boost Post ក្នុង ៣ នាទី',v:'ជ្រើសរើសគោលដៅ ថវិកា និងរយៈពេល ជាជំហានៗ',l:[3,'📖 សៀវភៅ ជំពូកទី៤']},
+ {w:'o',n:'សុភា (ហាងសម្អាងការ)',t:'បងៗ ខ្ញុំចង់ Boost Post ប៉ុន្តែមិនដឹងថាត្រូវជ្រើសរើស Audience បែបណាទេ។ អាចជួយណែនាំបានទេ?'},
+ {w:'s',n:'ក្រុមគាំទ្រ',t:'បាន! ដំបូងសូមប្រាប់គោលដៅរបស់អ្នកសិន។ តើអ្នកចង់ឱ្យអតិថិជនថ្មីៗនៅជិតហាងស្គាល់ ឬចង់ផ្សព្វផ្សាយសេវាកម្មណាមួយទៅអតិថិជនចាស់?'},
+ {w:'o',n:'សុភា (ហាងសម្អាងការ)',t:'ខ្ញុំចង់ឱ្យមនុស្សនៅជិតហាងខ្ញុំដឹងអំពីសេវាកម្មរបស់ខ្ញុំ។'},
+ {w:'s',n:'ក្រុមគាំទ្រ',t:'បើដូច្នេះ សូមជ្រើស Location ជុំវិញហាងរបស់អ្នក ឧទាហរណ៍ ៣ គីឡូម៉ែត្រ។ ខ្ញុំនឹងផ្ញើវីដេអូខ្លីបង្ហាញរបៀបកំណត់។ សាកល្បងធ្វើតាម បើជាប់ត្រង់ណាសួរមកបាន។',l:[3,'📖 សៀវភៅ ជំពូកទី៤']},
+ {w:'o',n:'សុភា (ហាងសម្អាងការ)',t:'ខ្ញុំធ្វើហើយ! តើគួរដាក់ថវិកាប៉ុន្មានដែរ?'},
+ {w:'s',n:'ក្រុមគាំទ្រ',t:'សម្រាប់លើកដំបូង សាកល្បងថវិកា $១ ទៅ $២ ក្នុងមួយថ្ងៃ រយៈពេល ៣ ថ្ងៃ។ មើលលទ្ធផលសិន មុនពេលបង្កើនថវិកា។'},
+ {w:'o',n:'ដារ៉ា (ហាងកាហ្វេ)',t:'រូបកាហ្វេដែលខ្ញុំថតមើលទៅងងឹត ធ្វើម៉េចទើបស្អាត?'},
+ {w:'s',n:'ក្រុមគាំទ្រ',t:'សាកល្បងថតក្បែរបង្អួចពេលព្រឹក ហើយជៀសវាងពន្លឺភ្លើងពីលើក្បាល។ តើអ្នកថតដោយទូរស័ព្ទប្រភេទអ្វី? យើងអាចណែនាំការកំណត់ម៉ាស៊ីនថតឱ្យ។',l:[1,'📖 សៀវភៅ ជំពូកទី២']}]};
+/* ================= 3D WORLD ================= */
+const T=THREE,$=i=>document.getElementById(i);
+const R=new T.WebGLRenderer({antialias:true});R.shadowMap.enabled=true;R.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(R.domElement);
+const sc=new T.Scene();sc.background=new T.Color(0xcfe8f3);sc.fog=new T.Fog(0xcfe8f3,140,260);
+const cam=new T.PerspectiveCamera(38,1,1,500);
+sc.add(new T.HemisphereLight(0xfff4e0,0x7a9a6a,0.85));
+const sun=new T.DirectionalLight(0xfff0d0,0.9);sun.position.set(-40,70,50);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-80,right:80,top:70,bottom:-70,near:10,far:200});sc.add(sun);
+const mats={},mat=(c,e)=>mats[c+'|'+e]||(mats[c+'|'+e]=new T.MeshLambertMaterial({color:c,emissive:e||0}));
+function box(p,w,h,d,c,x,y,z,e){const m=new T.Mesh(new T.BoxGeometry(w,h,d),mat(c,e));m.position.set(x,y+h/2,z);m.castShadow=m.receiveShadow=true;p.add(m);return m}
+function cyl(p,r,h,c,x,y,z,r2,seg){const m=new T.Mesh(new T.CylinderGeometry(r2==null?r:r2,r,h,seg||16),mat(c));m.position.set(x,y+h/2,z);m.castShadow=m.receiveShadow=true;p.add(m);return m}
+function ball(p,r,c,x,y,z){const m=new T.Mesh(new T.SphereGeometry(r,14,12),mat(c));m.position.set(x,y,z);m.castShadow=true;p.add(m);return m}
+const skin=[0xf1c9a5,0xd9a273,0xb97c4f,0x8d5a3a];let sk=0;
+function person(p,x,z,shirt,o={}){const g=new T.Group();g.position.set(x,o.y||0,z);g.rotation.y=o.ry||0;const s=o.seat;
+ if(s){box(g,.5,.22,.7,0x35405a,0,.5,.3)}else{box(g,.5,.8,.3,0x35405a,0,0,0)}
+ const b=s?.7:.8;cyl(g,.27,.8,shirt,0,b,0,.22,10);ball(g,.22,skin[sk++%4],0,b+1.05,0);ball(g,.24,0x1b1511,0,b+1.12,-.06);
+ if(o.arm){box(g,.12,.12,.8,shirt,.3,b+.6,.4)}p.add(g);return g}
+function tree(x,z,s){const g=new T.Group();g.position.set(x,0,z);cyl(g,.35*s,2*s,0x7a5230,0,0,0);const c=[0x4f9a45,0x5fae4f,0x3f8a3c][Math.abs(Math.floor(x*7+z))%3];
+ [[2.2,2.5,1.6],[1.7,4,3.1],[1.1,5.2,4.3]].forEach(a=>{const m=new T.Mesh(new T.ConeGeometry(a[0]*s,a[1]*s,8),mat(c));m.position.y=a[2]*s;m.castShadow=true;g.add(m)});sc.add(g)}
+function lamp(x,z){const g=new T.Group();g.position.set(x,0,z);cyl(g,.1,4.5,0x333b44,0,0,0);ball(g,.35,0xfff2b0,0,4.7,0);mats.l=1;g.children[1].material=new T.MeshLambertMaterial({color:0xfff2b0,emissive:0xffd060});sc.add(g)}
+// ground, roads
+const gr=new T.Mesh(new T.PlaneGeometry(190,150),mat(0x92c47c));gr.rotation.x=-Math.PI/2;gr.receiveShadow=true;gr.position.z=8;sc.add(gr);
+box(sc,130,.1,6,0x4b5058,0,0,0);box(sc,6,.1,52,0x4b5058,0,0,19);
+for(let x=-60;x<60;x+=6)box(sc,2.5,.12,.2,0xf3e9b8,x,0,0);
+box(sc,130,.15,3,0xd8cfbd,0,0,-4.5);box(sc,130,.15,3,0xd8cfbd,0,0,4.5);box(sc,5,.15,10,0xd8cfbd,0,0,-8.5);
+box(sc,24,.14,24,0xe4dccb,0,0,32);// plaza
+// shops
+function shop(x,col,aw,kind){const g=new T.Group();g.position.set(x,0,10);sc.add(g);
+ box(g,9,5.2,7,col,0,0,0);box(g,9.6,.4,7.6,0xf4efe4,0,5.2,0);box(g,9.3,.35,2.4,aw,0,3.9,-4.3).rotation.x=.25;
+ box(g,2,3.2,.2,0x5a3b24,-1.6,0,-3.55);box(g,3.2,2,.15,0xa8d8ee,2.2,1.2,-3.55);box(g,2.6,.7,.2,aw,0,4.4,-3.6);
+ if(kind=='salon'){[-1,1.5].forEach(a=>{cyl(g,.4,.6,0xd23c6a,a,0,-5.5);box(g,.1,1,.7,0x222,a,.6,-5.1)});ball(g,.6,0xe9a8c0,3.8,1,-5.4)}
+ if(kind=='cloth'){box(g,.15,2,3,0x555,-3.2,0,-5.2);[0xd33,0x39c,0xeb3,0x3a6].forEach((c,i)=>box(g,.3,1,.5,c,-3.2,.8,-4.2-i*.7))}
+ if(kind=='cafe'){[-2,2.5].forEach(a=>{cyl(g,.7,.9,0x8b5a2b,a,0,-6);cyl(g,.05,2.6,0x333,a,0,-6);cyl(g,1.7,.35,0x3a9d8f,a,2.6,-6,.1);person(g,a+1,-6,0xdd7755,{seat:1,y:-.2,ry:-1.5})})}
+ if(kind=='shop'){box(g,3,1,1,0x9c6b3a,0,0,-5);[0xe33,0xfa0,0x6b3].forEach((c,i)=>ball(g,.35,c,-1+i,1.3,-5))}
+ if(kind=='flower'){[0xf5a,0xfd3,0xf66].forEach((c,i)=>{cyl(g,.35,.6,0xb5651d,-3+i*1.3,0,-5.2);ball(g,.45,c,-3+i*1.3,1,-5.2)})}
+ if(kind=='phone'){box(g,2.6,1.1,.6,0x2a3b55,0,0,-5);box(g,.3,.55,.04,0x111,-.6,1.2,-5);box(g,.3,.55,.04,0x111,.3,1.2,-5)}
+ person(g,3.5,-5.3,0xe0b030,{ry:3.14});}
+shop(-36,0xf5c2cc,0xd23c6a,'salon');shop(-24,0xe9d8a6,0x3a6fb0,'cloth');shop(-12,0xcfe3c0,0xe0702c,'phone');
+shop(12,0xf0dcc2,0x3a9d8f,'cafe');shop(24,0xf3b07a,0x2f8f4e,'shop');shop(36,0xe3c6e8,0xd04a6a,'flower');
+// interactive registry
+const hit=[],groups={};function mark(g,id){groups[id]=g;g.traverse(o=>{if(o.isMesh){o.userData.id=id;hit.push(o)}})}
+// pins
+const pins=[];function pin(x,y,z,c){const m=new T.Mesh(new T.ConeGeometry(.6,1.4,10),new T.MeshLambertMaterial({color:c,emissive:c,emissiveIntensity:.5}));m.rotation.x=Math.PI;m.position.set(x,y,z);sc.add(m);pins.push(m)}
+// screens
+function screen(draw){const c=document.createElement('canvas');c.width=320;c.height=180;const x=c.getContext('2d');draw(x);return new T.MeshBasicMaterial({map:new T.CanvasTexture(c)})}
+function classroom(id,x,th){const g=new T.Group();g.position.set(x,0,-16);sc.add(g);const B=id=='beg';
+ box(g,18,.3,13,th.f,0,0,0);box(g,18,6,.5,th.w,0,.3,-6.5);box(g,.5,6,13,th.w,-9,.3,0);box(g,.5,6,13,th.w,9,.3,0);
+ box(g,18,.9,.4,th.w,0,.3,6.5);[-9,9].forEach(a=>box(g,.7,6.4,.7,th.p,a,.3,6.5));box(g,18.8,.8,.9,th.p,0,5.9,6.6);box(g,18.8,.5,13.6,th.p,0,6.4,0).visible=false;
+ box(g,7.6,4.4,.2,0x1a1a1a,0,1.6,-6.2);
+ const sm=new T.Mesh(new T.PlaneGeometry(7.2,4),screen(x=>{x.fillStyle=B?'#fff7e6':'#0f2540';x.fillRect(0,0,320,180);
+  if(B){x.fillStyle='#1877f2';x.fillRect(0,0,320,34);x.fillStyle='#fff';x.font='bold 22px sans-serif';x.fillText('facebook',12,25);x.fillStyle='#ddd';x.fillRect(30,50,120,100);x.fillStyle='#e0702c';x.fillRect(180,56,110,28);x.fillStyle='#bbb';x.fillRect(180,100,110,10);x.fillRect(180,120,80,10)}
+  else{[50,90,70,120,100,140].forEach((h,i)=>{x.fillStyle=['#4fc3f7','#81c784','#ffb74d'][i%3];x.fillRect(24+i*46,160-h,32,h)});x.fillStyle='#fff';x.font='bold 18px sans-serif';x.fillText('Reach  ▲ Sales',20,26)}}));
+ sm.position.set(0,3.8,-6.08);g.add(sm);
+ const tbl=(a,b,w)=>{box(g,w,.2,1.7,th.t,a,.9,b);[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(s=>box(g,.15,.9,.15,0x5a3b24,a+s[0]*(w/2-.2),.3,b+s[1]*.7))};
+ const cols=[0xd9534f,0x5cb85c,0xf0ad4e,0x5bc0de,0x9b59b6,0xe67e22,0x1abc9c,0xe84393];let k=0;
+ if(B){[[-5,-1],[0,-1],[5,-1],[-5,3],[0,3],[5,3]].forEach(a=>{tbl(a[0],a[1],4);[-1,1].forEach(s=>{person(g,a[0]+s,a[1]+1.4,cols[k++%8],{seat:1,y:0,ry:3.14});box(g,.22,.03,.4,0x111,a[0]+s,1.1,a[1]);})});
+  person(g,-3.5,-5,0xc0392b,{arm:1,ry:0});box(g,.06,2.4,.06,0xb08040,-2.2,.3,-5)}
+ else{[[-5,-1],[5,-1],[-5,3.4],[5,3.4]].forEach(a=>{tbl(a[0],a[1],5);[-1.6,0,1.6].forEach(s=>{person(g,a[0]+s,a[1]+1.4,cols[k++%8],{seat:1,ry:3.14});box(g,.7,.05,.5,0x888,a[0]+s,1.1,a[1]);box(g,.7,.45,.04,0x666,a[0]+s,1.15,a[1]-.25)})});
+  cyl(g,1.2,.9,th.t,0,0,1.2);[0,1.6,3.1,4.7].forEach(a=>person(g,Math.cos(a)*2.3,1.2+Math.sin(a)*2.3,cols[(a*3|0)%8],{ry:-a+1.5}));
+  box(g,.2,3,4,0xf4f4f4,8.6,1,-2);[0xffe066,0xff8fab,0x74d3ae].forEach((c,i)=>box(g,.1,.5,.5,c,8.4,2+i*.5,-3+i*.9));
+  person(g,3.5,-5,0x1e4f8f,{arm:1,ry:0})}
+ mark(g,id);pin(x,9.5,-16,th.pin);return g}
+classroom('beg',-22,{f:0xc9a46b,w:0xfbe3a8,p:0xe0702c,t:0xb07a3d,pin:0xff8a3c});
+classroom('int',22,{f:0x6f7d8a,w:0xbfe3ea,p:0x2a82c9,t:0xe8edf0,pin:0x2a9fd6});
+// pavilion + book
+const pv=new T.Group();pv.position.set(0,0,-16);sc.add(pv);box(pv,11,.2,10,0xd8cfbd,0,0,0);
+[[-5,-4],[5,-4],[-5,4],[5,4]].forEach(a=>box(pv,.4,4.4,.4,0x8b5a2b,a[0],.2,a[1]));
+for(let i=-5;i<=5;i+=1.5)box(pv,.25,.3,10.4,0x8b5a2b,i,4.6,0);
+box(pv,3.6,1,1.9,0x9c6b3a,0,.2,0);[[-1.6,-.7],[1.6,.7]].forEach(a=>box(pv,.15,1,.15,0x5a3b24,a[0],.2,a[1]));
+const bk=new T.Group();bk.position.set(0,1.25,0);pv.add(bk);bk.rotation.y=-.3;box(bk,1.3,.18,1.7,0xf6ecd2,0,0,0);box(bk,1.4,.1,1.8,0xa8271b,0,.18,0);box(bk,1.4,.1,1.8,0xa8271b,0,-.1,0);box(bk,.12,.4,1.8,0x8a2217,-.7,-.1,0);box(bk,.8,.02,.2,0xf2c14e,0,.29,-.4);
+[0x2a82c9,0x2f8f4e].forEach((c,i)=>box(pv,1,.15*(i+1),1.3,c,1.2,1.2+i*.15,.1));
+person(pv,-3.5,2.5,0x27ae60,{ry:2.2});person(pv,3.8,2,0xf39c12,{ry:-2.2});
+mark(bk,'book');pin(0,3.6,-16,0xd23c3c);
+// telegram tower
+const tw=new T.Group();tw.position.set(0,0,32);sc.add(tw);cyl(tw,4.2,9,0x2a9fd6,0,0,0,3.6,24);[3,6].forEach(y=>cyl(tw,4,.9,0xd9f2ff,0,y,0,3.6,24));
+cyl(tw,3.6,.6,0x1c7fb0,0,9,0,3,24);const pl=new T.Mesh(new T.ConeGeometry(1.4,3.6,3),new T.MeshLambertMaterial({color:0xffffff,emissive:0x88ccee}));pl.rotation.set(0,0,-1.9);pl.position.y=11.5;pl.castShadow=true;tw.add(pl);
+cyl(tw,.6,2.2,0x222,0,0,-4.4);box(tw,1.8,2.4,.2,0xffffff,0,0,-4.2);
+for(let i=0;i<6;i++){const a=i*1.05;person(tw,Math.cos(a)*7,Math.sin(a)*7+0,[0xe74c3c,0x3498db,0xf1c40f,0x2ecc71][i%4],{ry:-a-1.5});box(tw,.4,1.2,.05,0x222,Math.cos(a)*7,0,Math.sin(a)*7);}
+[[-9,-2],[9,-2]].forEach(a=>box(tw,3,.5,.9,0x8b5a2b,a[0],0,a[1]));
+mark(tw,'tg');pin(0,15.5,32,0x2a9fd6);
+// trees & lamps
+let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;
+for(let i=0;i<150;i++){const x=(rnd()-.5)*130,z=-45+rnd()*95;
+ if(Math.abs(z)<8&&1||(Math.abs(x)<7&&z>-14)||(z>3&&z<17&&Math.abs(x)<44)||(z>-26&&z<-6&&Math.abs(x)<34)||Math.hypot(x,z-32)<14)continue;tree(x,z,.8+rnd()*.7)}
+for(let x=-54;x<=54;x+=12){lamp(x,-3.2);lamp(x+6,3.2)}
+// vehicles & walkers
+const mv=[];function car(c,x,z,d){const g=new T.Group();box(g,3.4,.9,1.7,c,0,.4,0);box(g,1.8,.8,1.5,0xcfeaf5,-.2,1.2,0);[-1.1,1.1].forEach(a=>[-.9,.9].forEach(b=>cyl(g,.35,.3,0x111,a,0,b).rotation.x=1.57));g.position.set(x,0,z);sc.add(g);mv.push({g,s:d*.06,lim:62,ax:'x'})}
+function moto(c,x,z,d){const g=new T.Group();box(g,1.6,.5,.4,c,0,.5,0);[-.6,.6].forEach(a=>cyl(g,.3,.2,0x111,a,0,0).rotation.x=1.57);person(g,0,0,0x3a7ac0,{seat:1,y:.3,ry:d>0?-1.57:1.57});g.rotation.y=d>0?0:3.14;g.position.set(x,0,z);sc.add(g);mv.push({g,s:d*.085,lim:62,ax:'x'})}
+car(0xd9534f,-40,1.4,1);car(0x3b6fc4,10,-1.4,-1);car(0xf0ad4e,40,1.4,1);moto(0x333,-10,1.3,1);moto(0xd23c6a,30,-1.3,-1);moto(0x2f8f4e,-30,-1.3,-1);
+const wk=[];[[-20,-4.5,0xe74c3c,1],[15,4.6,0x3498db,-1],[-8,4.6,0x9b59b6,1],[30,-4.5,0xf1c40f,-1],[-34,4.6,0x1abc9c,1]].forEach(a=>{const p=person(sc,a[0],a[1],a[2],{ry:a[3]>0?1.57:-1.57});wk.push({g:p,s:a[3]*.02})});
+// camera control
+const S={tx:0,ty:0,tz:4,th:.4,ph:.95,d:100},G={...S};
+const homeV={tx:0,ty:0,tz:4,th:.4,ph:.95,d:100};
+const V={beg:{tx:-22,ty:2,tz:-14,th:.05,ph:1.1,d:30},int:{tx:22,ty:2,tz:-14,th:-.05,ph:1.1,d:30},book:{tx:0,ty:1,tz:-16,th:.1,ph:1,d:11},tg:{tx:0,ty:4,tz:32,th:.3,ph:1.1,d:34}};
+function fly(v){Object.assign(G,v)}
+function resize(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',resize);resize();
+let dn=null,moved=0;const cv=R.domElement;cv.oncontextmenu=e=>e.preventDefault();
+cv.onpointerdown=e=>{dn={x:e.clientX,y:e.clientY};moved=0;cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{if(dn){const dx=e.clientX-dn.x,dy=e.clientY-dn.y;moved+=Math.abs(dx)+Math.abs(dy);dn={x:e.clientX,y:e.clientY};
+  if(e.shiftKey||e.button==2||e.buttons==2){const k=G.d*.0016;G.tx-=(dx*Math.cos(S.th))*k;G.tz-=(dx*-Math.sin(S.th))*k;G.tx-=dy*Math.sin(S.th)*k;G.tz-=dy*Math.cos(S.th)*k}
+  else{G.th-=dx*.006;G.ph=Math.min(1.35,Math.max(.35,G.ph-dy*.005))}}
+ else tipAt(e)};
+cv.onpointerup=e=>{dn=null;if(moved<6)pick(e,1)};
+cv.onwheel=e=>{e.preventDefault();G.d=Math.min(140,Math.max(8,G.d*(1+e.deltaY*.0012)))};
+$('zi').onclick=()=>G.d=Math.max(8,G.d*.8);$('zo').onclick=()=>G.d=Math.min(140,G.d*1.25);$('zh').onclick=()=>{closeAll();fly(homeV)};
+const rc=new T.Raycaster(),mp=new T.Vector2(),NAMES={beg:'សិក្ខាសាលាកម្រិតដំបូង',int:'សិក្ខាសាលាកម្រិតមធ្យម',book:'សៀវភៅណែនាំ',tg:'សហគមន៍ Telegram'};
+function pick(e,click){mp.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);rc.setFromCamera(mp,cam);const h=rc.intersectObjects(hit,false)[0];return h?h.object.userData.id:null}
+function tipAt(e){const id=pick(e),t=$('tip');cv.style.cursor=id?'pointer':'grab';if(id){t.textContent=NAMES[id];t.style.display='block';t.style.left=e.clientX+'px';t.style.top=e.clientY+'px'}else t.style.display='none'}
+const _p=pick;pick=function(e,c){const id=_p(e);if(c&&id)open(id);return id};
+function frame(){for(const k in S)S[k]+=(G[k]-S[k])*.07;
+ cam.position.set(S.tx+S.d*Math.sin(S.ph)*Math.sin(S.th),S.ty+S.d*Math.cos(S.ph),S.tz+S.d*Math.sin(S.ph)*Math.cos(S.th));cam.lookAt(S.tx,S.ty,S.tz);
+ const t=performance.now()/1000;pins.forEach((p,i)=>p.position.y+=Math.sin(t*2+i)*.01);bk.position.y=1.25+Math.sin(t*2)*.05;
+ mv.forEach(m=>{m.g.position.x+=m.s;if(m.g.position.x>m.lim)m.g.position.x=-m.lim;if(m.g.position.x<-m.lim)m.g.position.x=m.lim});
+ wk.forEach(w=>{w.g.position.x+=w.s;if(Math.abs(w.g.position.x)>50)w.g.position.x*=-1;w.g.position.y=Math.abs(Math.sin(t*6))*.08});
+ R.render(sc,cam);requestAnimationFrame(frame)}frame();
+/* ================= UI ================= */
+function closeAll(){['room','book','tg'].forEach(i=>$(i).style.display='none');clearInterval(tgT)}
+function open(id){closeAll();fly(V[id]);if(id=='book')setTimeout(()=>openBook(0),700);else if(id=='tg')setTimeout(openTG,600);else openRoom(id)}
+function openRoom(id){const r=CONTENT.rooms[id],el=$('room');
+ el.innerHTML=`<span class="tag" style="background:${r.col}">${r.tag}</span><h2>${r.title}</h2><p style="font-size:14px">${r.who}</p>`+r.lessons.map((l,i)=>`<div class="les"><b style="background:${r.col}">${i+1}</b>${l}</div>`).join('')+`<div class="act">${r.act}</div><button class="btn" id="rb">📖 បើកសៀវភៅ</button><button class="btn g" id="rc">← ត្រឡប់ទៅពិភពលោក</button>`;
+ el.style.display='block';$('rb').onclick=()=>open('book');$('rc').onclick=()=>{closeAll();fly(homeV)}}
+let pg=0,chap=0;
+const mock=u=>`<div class="ph">`+u.map(r=>`<div class="row${r[1]?' hl':''}">${r[0]}</div>`).join('')+`</div>`;
+function pages(){const C=CONTENT,P=[];
+ P.push(`<div class="cover"><div style="font-size:42px">📘</div><h1>SMEs Go Digital</h1><div style="font-size:20px">${C.bookTitle}</div><p style="margin-top:30px;font-size:13px">សម្រាប់ម្ចាស់អាជីវកម្មខ្នាតតូច និងមធ្យមនៅកម្ពុជា</p></div>`);
+ P.push(`<h2>មាតិកា</h2><div class="toc">`+C.chapters.map((c,i)=>`<div onclick="goto(${i})">${c}</div>`).join('')+`</div>`);
+ P.push(`<h2>${C.chapters[0]}</h2><p>ក្នុងជំពូកនេះ អ្នកនឹងរៀនបង្កើត Post លក់ផលិតផលនៅលើ Facebook Page ក្នុង ៥ ជំហានងាយៗ។</p><div class="say">ត្រូវការ៖ ទូរស័ព្ទមួយ គណនី Facebook Business Page និងរូបផលិតផលមួយសន្លឹក។</div><div class="say">💡 គន្លឹះ៖ មិនចាំបាច់ឆាប់ទេ ធ្វើបន្តិចម្តងៗ ហើយអនុវត្តតាមទូរស័ព្ទរបស់អ្នក។</div>`);
+ C.steps.forEach((s,i)=>P.push(`<h2>ជំហានទី${'១២៣៤៥'[i]}៖ ${s.t}</h2>${mock(s.ui)}<div class="say">👆 ${s.d}</div>`));
+ P.push(`<h2>បញ្ជីត្រួតពិនិត្យ</h2><div class="chk">`+C.check.map(c=>`<div>☐ ${c}</div>`).join('')+`</div><div class="say">${C.practice}</div><h3>កំណត់ចំណាំរបស់ខ្ញុំ</h3><div style="height:90px;border:1px dashed #bba;border-radius:8px"></div>`);
+ P.push(`<h2>${C.chapters[chap]}</h2><div class="say">⚠ ${C.todo}</div>`);return P}
+function openBook(p){pg=p;renderBook();$('book').style.display='grid'}
+function renderBook(){const P=pages();pg=Math.max(0,Math.min(P.length-1,pg));$('bk').innerHTML=P[pg];$('bk').scrollTop=0;$('bn').textContent=(pg+1)+' / '+P.length}
+function goto(i){chap=i;pg=i==0?2:8;renderBook()}
+$('bp').onclick=()=>{pg--;renderBook()};$('bx2').onclick=()=>{pg++;renderBook()};$('bt').onclick=()=>{pg=1;renderBook()};$('bc').onclick=()=>{closeAll();fly(homeV)};
+let tgT;
+function openTG(){$('tg').style.display='grid';const box=$('msgs');box.innerHTML='';let i=0;clearInterval(tgT);
+ const add=()=>{const m=CONTENT.tg[i++];if(!m){clearInterval(tgT);return}const d=document.createElement('div');d.className='m '+m.w;
+  d.innerHTML=`<div class="n">${m.n}</div>${m.t}`+(m.v?`<div class="vid" onclick="this.querySelector('u').style.transition='width 6s linear';this.querySelector('u').style.width='100%'">▶ ${m.v}<i><u></u></i></div>`:'')+(m.l?`<br><span class="lk" onclick="chap=${m.l[0]};$('tg').style.display='none';openBook(8)">${m.l[1]}</span>`:'');
+  box.appendChild(d);box.scrollTop=box.scrollHeight};
+ add();tgT=setInterval(add,1800)}
+$('tgc').onclick=()=>{closeAll();fly(homeV)};$('tgr').onclick=openTG;
+addEventListener('keydown',e=>{if(e.key=='Escape'){closeAll();fly(homeV)}});
+</script></body></html>
